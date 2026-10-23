@@ -9,7 +9,7 @@ export default function Experience() {
       index="04"
       eyebrow="Experience"
       title="Where I have worked and studied."
-      description="A short path through the teams I have built with, and the study that came first."
+      description="Deloitte Digital in Bengaluru, the internship that came first, and the degrees behind the work."
     >
       <ol className="relative space-y-12 border-l border-line">
         {experience.map((item) => {

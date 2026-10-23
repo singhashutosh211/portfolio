@@ -48,7 +48,7 @@ export default function Contact() {
       index="05"
       eyebrow="Contact"
       title="Let’s build something considered."
-      description="Have a product, a role, or a problem worth solving? Send a note. I read every message."
+      description="A question about the work, or something you want to talk through? Send a note."
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
@@ -58,6 +58,10 @@ export default function Contact() {
             className="mt-2 inline-block text-lg text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-fg"
           >
             {profile.email}
+          </a>
+          <p className="mt-6 text-sm text-muted">Phone</p>
+          <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="mt-2 inline-block text-fg">
+            {profile.phone}
           </a>
           <p className="mt-6 text-sm text-muted">Location</p>
           <p className="mt-2 text-fg">{profile.location}</p>
