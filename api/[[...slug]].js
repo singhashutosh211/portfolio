@@ -40,7 +40,7 @@ export function dispatch({ method, segments = [], body = null }) {
 export default function handler(req, res) {
   const result = dispatch({
     method: req.method,
-    segments: segmentsFrom(req.query?.slug),
+    segments: segmentsFromRequest(req),
     body: parseBody(req.body),
   })
   for (const [key, value] of Object.entries(cors)) res.setHeader(key, value)
@@ -94,6 +94,16 @@ function segmentsFrom(slug) {
   if (Array.isArray(slug)) return slug
   if (typeof slug === 'string' && slug) return [slug]
   return []
+}
+
+function segmentsFromRequest(req) {
+  const fromQuery = segmentsFrom(req.query?.slug)
+  if (fromQuery.length) return fromQuery
+  const headerPath =
+    req.headers?.['x-invoke-path'] || req.headers?.['x-vercel-original-url'] || req.headers?.['x-forwarded-uri'] || ''
+  const raw = headerPath || req.url || ''
+  const path = String(Array.isArray(raw) ? raw[0] : raw).split('?')[0]
+  return path.replace(/^\/api\/?/, '').replace(/^\//, '').split('/').filter(Boolean)
 }
 
 function parseBody(body) {
