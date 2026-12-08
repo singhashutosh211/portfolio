@@ -20,7 +20,7 @@ export const profile = {
   formspreeFormId: 'mnpvneaa',
   location: '',
   resume: 'resume.pdf',
-  photo: null,
+  photo: 'portrait.jpg',
 }
 
 export const navLinks = [
