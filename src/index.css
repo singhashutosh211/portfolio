@@ -110,6 +110,79 @@ body {
   mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
 }
 
+.note-body {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.note-body > * + * {
+  margin-top: 1rem;
+}
+
+.note-body h2,
+.note-body h3 {
+  margin-top: 2rem;
+  color: var(--fg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.note-body h2 {
+  font-size: 1.35rem;
+}
+
+.note-body h3 {
+  font-size: 1.15rem;
+}
+
+.note-body ul,
+.note-body ol {
+  padding-left: 1.25rem;
+}
+
+.note-body ul {
+  list-style: disc;
+}
+
+.note-body ol {
+  list-style: decimal;
+}
+
+.note-body a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.note-body strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.note-body code {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface-2);
+  padding: 0.1rem 0.35rem;
+  color: var(--fg);
+  font-size: 0.9em;
+}
+
+.note-body pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+}
+
+.note-body pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
 .portrait-fallback {
   background:
     radial-gradient(ellipse at top, rgba(167, 139, 250, 0.55), transparent 58%),

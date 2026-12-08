@@ -61,7 +61,7 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      index="05"
+      index="06"
       eyebrow="Contact"
       title="Let’s build something considered."
       description="A question about the work, or something you want to talk through? Send a note."
