@@ -8,8 +8,8 @@ export default function About() {
       id="about"
       index="01"
       eyebrow="About"
-      title="Full stack, from the API to the screen."
-      description="Enterprise systems on AWS, and generative AI where it belongs in the product."
+      title="Java, cloud, and generative AI."
+      description="Enterprise applications at Deloitte, from Spring Boot APIs to React, with Bedrock where it belongs."
     >
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="space-y-5 lg:col-span-7">

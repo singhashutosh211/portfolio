@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap } from 'lucide-react'
+import { Award, Briefcase, GraduationCap } from 'lucide-react'
 import Section from '../components/Section'
 import { experience } from '../data/content'
 
@@ -9,11 +9,11 @@ export default function Experience() {
       index="04"
       eyebrow="Experience"
       title="Where I have worked and studied."
-      description="Deloitte Digital in Bengaluru, the internship that came first, and the degrees behind the work."
+      description="Software Engineer I at Deloitte, the internship before it, and the degree and certification behind the work."
     >
       <ol className="relative space-y-12 border-l border-line">
         {experience.map((item) => {
-          const Icon = item.type === 'Education' ? GraduationCap : Briefcase
+          const Icon = item.type === 'Education' ? GraduationCap : item.type === 'Certification' ? Award : Briefcase
           return (
             <li key={`${item.org}-${item.period}`} className="relative pl-8">
               <span

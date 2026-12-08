@@ -16,7 +16,7 @@ export default function Projects() {
       index="03"
       eyebrow="Projects"
       title="Selected work."
-      description="Personal AI products, plus platforms I have built for Deloitte Digital clients."
+      description="Platforms built at Deloitte, including the AI-enabled integrations and the scheduling rebuild."
     >
       <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
         {filters.map((filter) => {

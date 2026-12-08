@@ -63,8 +63,12 @@ export default function Contact() {
           <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="mt-2 inline-block text-fg">
             {profile.phone}
           </a>
-          <p className="mt-6 text-sm text-muted">Location</p>
-          <p className="mt-2 text-fg">{profile.location}</p>
+          {profile.location ? (
+            <>
+              <p className="mt-6 text-sm text-muted">Location</p>
+              <p className="mt-2 text-fg">{profile.location}</p>
+            </>
+          ) : null}
           <SocialLinks className="mt-8" />
         </div>
 
