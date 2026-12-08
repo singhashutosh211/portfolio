@@ -21,6 +21,7 @@ export const profile = {
   location: '',
   resume: 'resume.pdf',
   photo: 'portrait.jpg',
+  github: 'singhashutosh211',
 }
 
 export const navLinks = [

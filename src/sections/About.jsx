@@ -1,3 +1,4 @@
+import GithubStats from '../components/GithubStats'
 import Section from '../components/Section'
 import { about, stats } from '../data/content'
 
@@ -26,6 +27,8 @@ export default function About() {
           </div>
         ))}
       </dl>
+
+      <GithubStats />
     </Section>
   )
 }
