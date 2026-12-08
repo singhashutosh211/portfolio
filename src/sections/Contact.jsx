@@ -1,6 +1,7 @@
 import { Send } from 'lucide-react'
 import { useId, useState } from 'react'
 import Button from '../components/Button'
+import IntroRequest from '../components/IntroRequest'
 import Section from '../components/Section'
 import SocialLinks from '../components/SocialLinks'
 import { profile } from '../data/content'
@@ -86,6 +87,7 @@ export default function Contact() {
             </>
           ) : null}
           <SocialLinks className="mt-8" />
+          <IntroRequest />
         </div>
 
         <div className="lg:col-span-7">

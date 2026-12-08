@@ -51,7 +51,14 @@
     <script>
       ;(function () {
         try {
-          var theme = localStorage.getItem('theme') || 'dark'
+          var manual = localStorage.getItem('theme-source') === 'manual'
+          var stored = localStorage.getItem('theme')
+          var theme =
+            manual && (stored === 'light' || stored === 'dark')
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
           var dark = theme !== 'light'
           document.documentElement.classList.toggle('dark', dark)
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'

@@ -1,34 +1,32 @@
-import { useEffect, useState } from 'react'
-import { ThemeContext } from './theme'
-
-function applyTheme(theme) {
-  const dark = theme !== 'light'
-  const root = document.documentElement
-  root.classList.toggle('dark', dark)
-  root.style.colorScheme = dark ? 'dark' : 'light'
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', dark ? '#070708' : '#f6f6f7')
-  try {
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  } catch {
-    // Storage can be blocked in private browsing. The theme still applies for this visit.
-  }
-}
+import { useEffect, useRef, useState } from 'react'
+import { ThemeContext, applyDocumentTheme, readManualTheme, storeManualTheme, systemTheme } from './theme'
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('theme') || 'dark'
-    } catch {
-      return 'dark'
-    }
-  })
+  const manual = useRef(readManualTheme() != null)
+  const [theme, setTheme] = useState(() => readManualTheme() ?? systemTheme())
 
   useEffect(() => {
-    applyTheme(theme)
+    applyDocumentTheme(theme)
   }, [theme])
 
-  const toggle = () => setTheme((current) => (current === 'light' ? 'dark' : 'light'))
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = () => {
+      if (manual.current) return
+      setTheme(media.matches ? 'dark' : 'light')
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  const toggle = () => {
+    setTheme((current) => {
+      const next = current === 'light' ? 'dark' : 'light'
+      manual.current = true
+      storeManualTheme(next)
+      return next
+    })
+  }
 
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>
 }
