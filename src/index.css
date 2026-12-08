@@ -183,13 +183,6 @@ body {
   padding: 0;
 }
 
-.portrait-fallback {
-  background:
-    radial-gradient(ellipse at top, rgba(167, 139, 250, 0.55), transparent 58%),
-    linear-gradient(to top, #070708 0%, transparent 52%),
-    #16161e;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

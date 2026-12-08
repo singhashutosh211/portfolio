@@ -37,7 +37,7 @@ export default function Hero() {
       </div>
 
       <div className="container-page relative w-full pt-28 pb-20">
-        <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
+        <motion.div variants={container} initial="hidden" animate="show">
           <motion.p
             variants={item}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-muted backdrop-blur"
@@ -49,18 +49,34 @@ export default function Hero() {
             {profile.availability}
           </motion.p>
 
-          <motion.h1
-            variants={item}
-            className="mt-7 font-serif text-[clamp(3.25rem,11vw,7.25rem)] leading-[0.9] tracking-[-0.035em] text-fg italic"
-          >
-            <span className="block">{profile.firstName}</span>
-            <span className="block">{profile.lastName}.</span>
-          </motion.h1>
+          <div className="mt-7 flex flex-col-reverse items-start gap-6 sm:mt-8 sm:flex-row sm:items-center sm:gap-10 lg:gap-14">
+            <div className="min-w-0">
+              <motion.h1
+                variants={item}
+                className="font-serif text-[clamp(3.25rem,9vw,6.5rem)] leading-[0.9] tracking-[-0.035em] text-fg italic"
+              >
+                <span className="block">{profile.firstName}</span>
+                <span className="block">{profile.lastName}.</span>
+              </motion.h1>
+              <motion.p variants={item} className="mt-5 text-lg font-medium tracking-tight text-fg md:text-xl">
+                {profile.role}
+              </motion.p>
+            </div>
 
-          <motion.p variants={item} className="mt-7 text-lg font-medium tracking-tight text-fg md:text-xl">
-            {profile.role}
-          </motion.p>
-          <motion.p variants={item} className="mt-3 max-w-xl text-base leading-relaxed text-pretty text-muted md:text-lg">
+            {profile.photo ? (
+              <motion.div variants={item} className="shrink-0">
+                <div className="h-40 w-32 overflow-hidden rounded-3xl border border-line shadow-[var(--shadow)] sm:h-52 sm:w-40 lg:h-72 lg:w-56">
+                  <img
+                    src={asset(profile.photo)}
+                    alt={`${profile.name}, ${profile.role}`}
+                    className="h-full w-full object-cover object-[center_20%]"
+                  />
+                </div>
+              </motion.div>
+            ) : null}
+          </div>
+
+          <motion.p variants={item} className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted md:text-lg">
             {profile.tagline}
           </motion.p>
 

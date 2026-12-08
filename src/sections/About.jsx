@@ -1,6 +1,5 @@
 import Section from '../components/Section'
-import { about, profile, stats } from '../data/content'
-import { asset } from '../lib/utils'
+import { about, stats } from '../data/content'
 
 export default function About() {
   return (
@@ -11,30 +10,12 @@ export default function About() {
       title="Java, cloud, and generative AI."
       description="Enterprise applications at Deloitte, from Spring Boot APIs to React, with Bedrock where it belongs."
     >
-      <div className="grid items-start gap-10 sm:gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <div className="space-y-5 lg:col-span-7">
-          {about.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-base leading-relaxed text-pretty text-muted md:text-[1.05rem]">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <div className="lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-line shadow-[var(--shadow)] lg:mx-0 lg:max-w-none">
-            {profile.photo ? (
-              <img
-                src={asset(profile.photo)}
-                alt={`${profile.name}, ${profile.role}`}
-                className="h-full w-full object-cover object-[center_22%]"
-              />
-            ) : (
-              <div className="portrait-fallback flex h-full items-end p-6">
-                <p className="font-serif text-6xl text-white italic md:text-7xl">{profile.initials}</p>
-              </div>
-            )}
-          </div>
-        </div>
+      <div className="max-w-3xl space-y-5">
+        {about.paragraphs.map((paragraph) => (
+          <p key={paragraph} className="text-base leading-relaxed text-pretty text-muted md:text-[1.05rem]">
+            {paragraph}
+          </p>
+        ))}
       </div>
 
       <dl className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
