@@ -17,6 +17,8 @@ export const profile = {
   availability: 'Software Engineer I · Deloitte',
   email: 'ashutoshsinghh3@gmail.com',
   phone: '+91 6363404745',
+  // Replace yourFormId with the id from https://formspree.io/forms (the part after /f/).
+  formspreeFormId: 'yourFormId',
   location: '',
   resume: 'resume.pdf',
   photo: null,

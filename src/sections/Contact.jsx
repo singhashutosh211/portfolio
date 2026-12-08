@@ -22,24 +22,40 @@ export default function Contact() {
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [formError, setFormError] = useState('')
 
   const onChange = (event) => {
     const { name, value } = event.target
     setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
+    setFormError('')
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault()
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
     setStatus('sending')
-    window.setTimeout(() => {
+    setFormError('')
+    try {
+      const response = await fetch(`https://formspree.io/f/${profile.formspreeFormId}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          message: values.message.trim(),
+        }),
+      })
+      if (!response.ok) throw new Error('Formspree rejected the message.')
       setStatus('sent')
       setValues(empty)
-    }, 500)
+    } catch {
+      setStatus('idle')
+      setFormError('The message did not send. Email me directly instead.')
+    }
   }
 
   return (
@@ -78,11 +94,11 @@ export default function Contact() {
               <div role="status" className="py-8">
                 <p className="font-serif text-3xl italic">Thanks for the note.</p>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-                  This demo stays in the browser. Email me directly at{' '}
+                  I have the note. I will reply to the email you used, or you can reach me at{' '}
                   <a href={`mailto:${profile.email}`} className="text-fg underline underline-offset-4">
                     {profile.email}
-                  </a>{' '}
-                  and I will get back to you.
+                  </a>
+                  .
                 </p>
                 <Button className="mt-8" onClick={() => setStatus('idle')}>
                   Write another
@@ -123,7 +139,17 @@ export default function Contact() {
                   />
                 </div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-faint">No account. Nothing is stored.</p>
+                  <div>
+                    <p className="text-xs text-faint">Goes to my inbox.</p>
+                    {formError ? (
+                      <p className="mt-2 text-sm text-danger" role="alert">
+                        {formError}{' '}
+                        <a href={`mailto:${profile.email}`} className="underline underline-offset-4">
+                          {profile.email}
+                        </a>
+                      </p>
+                    ) : null}
+                  </div>
                   <Button
                   type="submit"
                   disabled={status === 'sending'}
